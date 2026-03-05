@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <title>나의 첫 웹페이지</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 다크모드 토글 스위치 -->
+  <div class="theme-toggle">
+    <span>☀️</span>
+    <label class="switch">
+      <input type="checkbox" id="themeToggle">
+      <span class="slider"></span>
+    </label>
+    <span>🌙</span>
+  </div>
+
+  <div class="container">
+    <h1>안녕하세요! 👋</h1>
+    <p>나의 첫 웹페이지에 오신 것을 환영합니다.</p>
+
+    <h2>나에 대해</h2>
+    <ul>
+      <li>이름: 홍길동</li>
+      <li>관심사: 웹 개발</li>
+      <li>목표: 멋진 웹사이트 만들기</li>
+    </ul>
+
+    <h2>좋아하는 것들</h2>
+    <ol>
+      <li>코딩</li>
+      <li>음악 듣기</li>
+      <li>산책</li>
+    </ol>
+
+    <hr>
+    <p>방문해 주셔서 감사합니다!</p>
+
+    <div class="nav-link">
+      <a href="tutorial.html">HTML 튜토리얼 보러 가기 →</a>
+    </div>
+  </div>
+
+  <script>
+    const toggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+
+    // 저장된 테마 불러오기
+    if (localStorage.getItem('theme') === 'dark') {
+      html.setAttribute('data-theme', 'dark');
+      toggle.checked = true;
+    }
+
+    toggle.addEventListener('change', () => {
+      if (toggle.checked) {
+        html.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      } else {
+        html.setAttribute('data-theme', 'light');
+        localStorage.setItem('theme', 'light');
+      }
+    });
+  </script>
+
+</body>
+</html>

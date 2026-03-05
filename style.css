@@ -1,0 +1,241 @@
+/* =====================
+   CSS 변수 (라이트 모드 기본값)
+   ===================== */
+:root {
+  --bg-page:       #f5f7fa;
+  --bg-card:       #ffffff;
+  --bg-code:       #f0f4f8;
+  --text-main:     #333333;
+  --text-h1:       #2c3e50;
+  --text-h2:       #2980b9;
+  --text-h3:       #1a5276;
+  --text-h4:       #555555;
+  --text-link:     #2980b9;
+  --text-link-hover: #1a5276;
+  --border-hr:     #e0e0e0;
+  --border-h2:     #d6eaf8;
+  --border-code:   #2980b9;
+  --shadow-card:   rgba(0, 0, 0, 0.08);
+
+  /* 토글 스위치 */
+  --toggle-bg:     #ccc;
+  --toggle-active: #2980b9;
+  --toggle-knob:   #ffffff;
+}
+
+/* =====================
+   다크 모드 변수
+   ===================== */
+[data-theme="dark"] {
+  --bg-page:       #1a1d23;
+  --bg-card:       #24282f;
+  --bg-code:       #1e2229;
+  --text-main:     #d4d8de;
+  --text-h1:       #e8ecf0;
+  --text-h2:       #5dade2;
+  --text-h3:       #85c1e9;
+  --text-h4:       #9aa5b1;
+  --text-link:     #5dade2;
+  --text-link-hover: #85c1e9;
+  --border-hr:     #3a3f4a;
+  --border-h2:     #2e4057;
+  --border-code:   #5dade2;
+  --shadow-card:   rgba(0, 0, 0, 0.4);
+
+  --toggle-bg:     #4a5060;
+  --toggle-active: #5dade2;
+  --toggle-knob:   #ffffff;
+}
+
+/* =====================
+   전체 페이지 기본 설정
+   ===================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', 'Malgun Gothic', sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.8;
+  padding: 40px 20px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* =====================
+   다크모드 토글 스위치
+   ===================== */
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 1000;
+  background: var(--bg-card);
+  border-radius: 24px;
+  padding: 6px 12px;
+  box-shadow: 0 2px 10px var(--shadow-card);
+  transition: background-color 0.3s;
+}
+
+.theme-toggle span {
+  font-size: 0.8rem;
+  color: var(--text-main);
+  user-select: none;
+}
+
+/* 스위치 트랙 */
+.switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  cursor: pointer;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  background-color: var(--toggle-bg);
+  border-radius: 24px;
+  transition: background-color 0.3s;
+}
+
+/* 스위치 동그라미 */
+.slider::before {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 3px;
+  top: 3px;
+  background-color: var(--toggle-knob);
+  border-radius: 50%;
+  transition: transform 0.3s;
+}
+
+input:checked + .slider {
+  background-color: var(--toggle-active);
+}
+
+input:checked + .slider::before {
+  transform: translateX(20px);
+}
+
+/* =====================
+   중앙 정렬 컨테이너
+   ===================== */
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px var(--shadow-card);
+  padding: 48px 56px;
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+/* =====================
+   제목
+   ===================== */
+h1 {
+  font-size: 2rem;
+  color: var(--text-h1);
+  margin-bottom: 12px;
+}
+
+h2 {
+  font-size: 1.4rem;
+  color: var(--text-h2);
+  margin-top: 36px;
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--border-h2);
+}
+
+h3 {
+  font-size: 1.1rem;
+  color: var(--text-h3);
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+
+h4 {
+  font-size: 1rem;
+  color: var(--text-h4);
+  margin-top: 16px;
+  margin-bottom: 6px;
+}
+
+/* =====================
+   단락 / 목록
+   ===================== */
+p {
+  margin-bottom: 12px;
+}
+
+ul, ol {
+  margin: 8px 0 16px 24px;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+/* =====================
+   구분선
+   ===================== */
+hr {
+  border: none;
+  border-top: 1px solid var(--border-hr);
+  margin: 32px 0;
+}
+
+/* =====================
+   링크
+   ===================== */
+a {
+  color: var(--text-link);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+a:hover {
+  text-decoration: underline;
+  color: var(--text-link-hover);
+}
+
+/* =====================
+   코드 블록
+   ===================== */
+pre {
+  background-color: var(--bg-code);
+  border-left: 4px solid var(--border-code);
+  border-radius: 6px;
+  padding: 16px 20px;
+  margin: 12px 0 20px;
+  font-size: 0.9rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  line-height: 1.7;
+  transition: background-color 0.3s;
+}
+
+/* =====================
+   네비게이션 링크 영역
+   ===================== */
+.nav-link {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-hr);
+}
